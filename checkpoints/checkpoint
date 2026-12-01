@@ -1,0 +1,2 @@
+model_checkpoint_path: "resnet8_qat_best"
+all_model_checkpoint_paths: "resnet8_qat_best"
