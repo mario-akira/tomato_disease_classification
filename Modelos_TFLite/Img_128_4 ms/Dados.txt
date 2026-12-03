@@ -1,0 +1,71 @@
+resnet8_tomate_full_integer_quant.tflite: 93.1 KiB
+entrada: [  1 128 128   3] int8 escala=0.003922 zp=-128
+saída:   [ 1 11] int8 escala=0.003906 zp=-128
+
+[Teste] float (Keras)  : 0.9834
+[Teste] QAT (simulado): 0.9820
+[Teste] TFLite int8   : 0.9820
+
+  0  Tomato___Bacterial_spot                       0.994  (319 imagens)
+  1  Tomato___Early_blight                         0.960  (150 imagens)
+  2  Tomato___Late_blight                          0.969  (286 imagens)
+  3  Tomato___Leaf_Mold                            0.993  (143 imagens)
+  4  Tomato___Septoria_leaf_spot                   0.970  (266 imagens)
+  5  Tomato___Spider_mites Two-spotted_spider_mite 0.980  (251 imagens)
+  6  Tomato___Target_Spot                          0.962  (211 imagens)
+  7  Tomato___Tomato_Yellow_Leaf_Curl_Virus        0.985  (804 imagens)
+  8  Tomato___Tomato_mosaic_virus                  1.000  (56 imagens)
+  9  Tomato___healthy                              1.000  (239 imagens)
+  10  Background_without_leaves                     0.994  (171 imagens)
+=== float ===
+  classe                   precision   recall       f1  suporte
+  Bacterial_spot               0.978    0.994    0.986      319
+  Early_blight                 0.954    0.973    0.964      150
+  Late_blight                  0.983    0.983    0.983      286
+  Leaf_Mold                    0.966    1.000    0.983      143
+  Septoria_leaf_spot           0.992    0.959    0.975      266
+  Spider_mites Two-spott       0.972    0.960    0.966      251
+  Target_Spot                  0.936    0.972    0.953      211
+  Tomato_Yellow_Leaf_Cur       1.000    0.990    0.995      804
+  Tomato_mosaic_virus          1.000    1.000    1.000       56
+  healthy                      0.996    0.996    0.996      239
+  sem_folha                    1.000    0.994    0.997      171
+  macro                        0.980    0.984    0.982
+  weighted                     0.984    0.983    0.983
+
+=== QAT ===
+  classe                   precision   recall       f1  suporte
+  Bacterial_spot               0.978    0.994    0.986      319
+  Early_blight                 0.947    0.960    0.954      150
+  Late_blight                  0.979    0.969    0.974      286
+  Leaf_Mold                    0.973    0.993    0.983      143
+  Septoria_leaf_spot           0.985    0.966    0.975      266
+  Spider_mites Two-spott       0.961    0.980    0.970      251
+  Target_Spot                  0.953    0.962    0.958      211
+  Tomato_Yellow_Leaf_Cur       0.999    0.986    0.992      804
+  Tomato_mosaic_virus          1.000    1.000    1.000       56
+  healthy                      0.992    1.000    0.996      239
+  sem_folha                    1.000    0.994    0.997      171
+  macro                        0.979    0.982    0.980
+  weighted                     0.982    0.982    0.982
+
+=== TFLite int8 ===
+  classe                   precision   recall       f1  suporte
+  Bacterial_spot               0.978    0.994    0.986      319
+  Early_blight                 0.947    0.960    0.954      150
+  Late_blight                  0.975    0.969    0.972      286
+  Leaf_Mold                    0.973    0.993    0.983      143
+  Septoria_leaf_spot           0.985    0.970    0.977      266
+  Spider_mites Two-spott       0.965    0.980    0.972      251
+  Target_Spot                  0.953    0.962    0.958      211
+  Tomato_Yellow_Leaf_Cur       0.999    0.985    0.992      804
+  Tomato_mosaic_virus          1.000    1.000    1.000       56
+  healthy                      0.992    1.000    0.996      239
+  sem_folha                    1.000    0.994    0.997      171
+  macro                        0.979    0.982    0.981
+  weighted                     0.982    0.982    0.982
+
+modelo          acurácia  P macro  R macro  F1 macro  F1 weighted
+float             0.9834   0.9798   0.9836    0.9816       0.9835
+QAT               0.9820   0.9788   0.9822    0.9804       0.9821
+TFLite int8       0.9820   0.9788   0.9824    0.9806       0.9821
