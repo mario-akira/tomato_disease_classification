@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Controla o Grove Vision AI V2 pela USB com o classificador ResNet-8 de doenças
-em folhas de tomateiro (10 classes): faz UMA inferência a cada intervalo
+em folhas de tomateiro (10 de tomate + "sem folha" = 11 classes): faz UMA inferência a cada intervalo
 (padrão 1 s), acende o LED do kit quando reconhece uma doença e salva a foto
 quando a doença é confirmada.
 
@@ -14,8 +14,8 @@ só as classes acima do limiar interno do kit, AT+TSCORE). Este script usa a
 classe de maior score como a previsão da imagem.
 
 Classes-alvo (--alvo): ids que acendem o LED e disparam a foto. Padrão: as 9
-doenças (0-8), ou seja, tudo menos "healthy" (9). Os nomes vêm do classes.txt
-gerado pelo notebook (mesma ordem usada no SenseCraft).
+doenças (0-8), ou seja, tudo menos "healthy" (9) e "sem folha" (10). Os nomes
+vêm do classes.txt gerado pelo notebook (mesma ordem usada no SenseCraft).
 
 Regra para salvar: a MESMA classe-alvo com confiança >= --limiar em --quadros
 inferências seguidas, e pelo menos --espera segundos desde a última foto.
@@ -65,6 +65,7 @@ DEFAULT_CLASSES = [
     "Tomato___Bacterial_spot", "Tomato___Early_blight", "Tomato___Late_blight", "Tomato___Leaf_Mold",
     "Tomato___Septoria_leaf_spot", "Tomato___Spider_mites Two-spotted_spider_mite", "Tomato___Target_Spot",
     "Tomato___Tomato_Yellow_Leaf_Curl_Virus", "Tomato___Tomato_mosaic_virus", "Tomato___healthy",
+    "Background_without_leaves",
 ]
 
 
@@ -189,12 +190,12 @@ def load_classes(path):
         names = [l.strip() for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
         if names:
             return names
-    print(f"[aviso] {path} não encontrado; usando a lista padrão de 10 classes")
+    print(f"[aviso] {path} não encontrado; usando a lista padrão de 11 classes")
     return DEFAULT_CLASSES
 
 
 def short_name(name):
-    return name.replace("Tomato___", "")
+    return name.replace("Tomato___", "").replace("Background_without_leaves", "sem_folha")
 
 
 def top_class(data):
